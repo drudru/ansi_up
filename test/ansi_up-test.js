@@ -121,6 +121,28 @@ describe('ansi_up', function () {
 
   });
 
+  describe('zero-padded extended color modes', function () {
+    [false, true].forEach(function (useClasses) {
+      it('should accept a zero-padded palette mode with use_classes=' + useClasses, function () {
+        var au = new AnsiUp();
+        au.use_classes = useClasses;
+        var start = "\x1b[38;05;1;48;005;2mtext\x1b[0mplain";
+        var expected = useClasses
+          ? '<span class="ansi-red-fg ansi-green-bg">text</span>plain'
+          : '<span style="color:rgb(187,0,0);background-color:rgb(0,187,0)">text</span>plain';
+        au.ansi_to_html(start).should.eql(expected);
+      });
+
+      it('should accept a zero-padded RGB mode with use_classes=' + useClasses, function () {
+        var au = new AnsiUp();
+        au.use_classes = useClasses;
+        var start = "\x1b[38;02;1;2;3;48;002;4;5;6mtext\x1b[0mplain";
+        var expected = '<span style="color:rgb(1,2,3);background-color:rgb(4,5,6)">text</span>plain';
+        au.ansi_to_html(start).should.eql(expected);
+      });
+    });
+  });
+
   describe('hyperlinks', function () {
 
     it('should create an anchor tag with ST', function () {

@@ -328,8 +328,8 @@ export class AnsiUp {
             else if (num === 38 || num === 48) {
                 if (sgr_cmds.length > 0) {
                     let is_foreground = (num === 38);
-                    let mode_cmd = sgr_cmds.shift();
-                    if (mode_cmd === '5' && sgr_cmds.length > 0) {
+                    let mode_cmd = parseInt(sgr_cmds.shift(), 10);
+                    if (mode_cmd === 5 && sgr_cmds.length > 0) {
                         let palette_index = parseInt(sgr_cmds.shift(), 10);
                         if (palette_index >= 0 && palette_index <= 255) {
                             if (is_foreground)
@@ -338,7 +338,7 @@ export class AnsiUp {
                                 this.bg = this.palette_256[palette_index];
                         }
                     }
-                    if (mode_cmd === '2' && sgr_cmds.length > 2) {
+                    if (mode_cmd === 2 && sgr_cmds.length > 2) {
                         let r = parseInt(sgr_cmds.shift(), 10);
                         let g = parseInt(sgr_cmds.shift(), 10);
                         let b = parseInt(sgr_cmds.shift(), 10);

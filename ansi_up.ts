@@ -647,10 +647,10 @@ export class AnsiUp
                   // extend color (38=fg, 48=bg)
                   let is_foreground = (num === 38);
 
-                  let mode_cmd = sgr_cmds.shift();
+                  let mode_cmd = parseInt(sgr_cmds.shift(), 10);
 
                   // MODE '5' - 256 color palette
-                  if (mode_cmd === '5' && sgr_cmds.length > 0) {
+                  if (mode_cmd === 5 && sgr_cmds.length > 0) {
                       let palette_index = parseInt(sgr_cmds.shift(), 10);
                       if (palette_index >= 0 && palette_index <= 255) {
                           if (is_foreground)
@@ -661,7 +661,7 @@ export class AnsiUp
                   }
 
                   // MODE '2' - True Color
-                  if (mode_cmd === '2' && sgr_cmds.length > 2) {
+                  if (mode_cmd === 2 && sgr_cmds.length > 2) {
                       let r = parseInt(sgr_cmds.shift(), 10);
                       let g = parseInt(sgr_cmds.shift(), 10);
                       let b = parseInt(sgr_cmds.shift(), 10);
